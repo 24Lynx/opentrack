@@ -22,7 +22,9 @@ DefaultGroupName={#MyAppName}
 AllowNoIcons=yes
 OutputBaseFilename={#MyAppVersion}-win64-setup
 ; 下面这行图标路径保持不变，它会去仓库根目录找 opentrack.ico
-SetupIconFile=..\opentrack.ico
+SetupIconFile=..\..\opentrack.ico
+WizardImageFile=
+WizardSmallImageFile=
 Compression=lzma2/ultra64
 SolidCompression=yes
 DisableWelcomePage=True
