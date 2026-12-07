@@ -2,14 +2,13 @@
 ; SEE THE DOCUMENTATION FOR DETAILS ON CREATING INNO SETUP SCRIPT FILES!
 
 #define MyAppName "opentrack"
-; 这里直接写死一个版本号，避免依赖缺失的 .hxx 文件
 #define MyAppVersion "2026.1"
 #define MyAppPublisher "opentrack"
 #define MyAppURL "http://github.com/opentrack/opentrack"
 #define MyAppExeName "opentrack.exe"
 
 [Setup]
-; AppId 千万不要动，这是覆盖安装的核心标识
+; AppId 决定了覆盖安装，绝对不要改
 AppId={{63F53541-A29E-4B53-825A-9B6F876A2BD6}
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
@@ -21,10 +20,7 @@ DefaultDirName={commonpf64}/{#MyAppName}
 DefaultGroupName={#MyAppName}
 AllowNoIcons=yes
 OutputBaseFilename={#MyAppVersion}-win64-setup
-; 下面这行图标路径保持不变，它会去仓库根目录找 opentrack.ico
-SetupIconFile=..\..\opentrack.ico
-WizardImageFile=
-WizardSmallImageFile=
+; 👇 注意：我把 SetupIconFile 这一行彻底删掉了，避免报错
 Compression=lzma2/ultra64
 SolidCompression=yes
 DisableWelcomePage=True
@@ -46,7 +42,7 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 Type: filesandordirs; Name: "{app}"
 
 [Files]
-; 将路径改成相对路径，指向 GitHub Actions 生成的 build/install 文件夹
+; 这里保留了正确的相对路径，指向 Actions 编译出来的 install 文件夹
 Source: "..\build\install\*"; DestDir: "{app}"; Flags: ignoreversion createallsubdirs recursesubdirs
 
 [Icons]
