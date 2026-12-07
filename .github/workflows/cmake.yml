@@ -80,6 +80,15 @@ jobs:
     - name: Build
       run: ${{matrix.cmake}} --build ${{github.workspace}}/build --config ${{env.BUILD_TYPE}} --target install
 
+    - name: Build Installer with Inno Setup
+      if: matrix.os == 'windows-latest'
+      run:
+        choco install innosetup -y
+        & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer\opentrack-installer.iss
+      shell: powershell
+
+# ... 原有的 Upload build 步骤 ...
+
     - name: Upload build
       uses: actions/upload-artifact@v4
       if: matrix.os == 'windows-latest'
