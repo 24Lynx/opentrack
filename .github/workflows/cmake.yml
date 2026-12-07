@@ -82,11 +82,10 @@ jobs:
 
     - name: Build Installer with Inno Setup
       if: matrix.os == 'windows-latest'
-      run:
-        choco install innosetup -y
+      run: |
+        choco install innosetup -y --no-progress
         & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer\opentrack-installer.iss
       shell: powershell
-
 # ... 原有的 Upload build 步骤 ...
 
     - name: Upload build
